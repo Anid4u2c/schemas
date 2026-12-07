@@ -42,7 +42,7 @@
     "configuration": {
       "type": "object",
       "properties": {
-        "pwa": { "const": "config/pwa.json" }
+        "pwa": { "enum": ["config/pwa.json", ".pwa-foundation/app.json"] }
       },
       "additionalProperties": false
     }
