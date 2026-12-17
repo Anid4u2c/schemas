@@ -11,3 +11,8 @@ Consumers should reference the stable raw GitHub URL for a document under
 
 The schemas use JSON Schema draft 2020-12.  Related schema references are
 relative paths so that the set can be versioned or hosted together.
+
+[Resource access grants](json/access-grant.schema.json) describe the shape of an
+individual grant. Keep application roles, resource paths, and permission checks
+in the consuming project. JSON Schema validates stored data. Firestore rules
+or an authorized backend enforce access.
