@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Anid4u2c/schemas/main/json/family-tree-snapshot-v1.schema.json",
+  "title": "Family Tree backup snapshot v1",
+  "description": "Structural contract for the Family Tree JSON backup export. Actual backups can contain personal information and must be handled privately. Application-level validation still checks unique IDs and that references point to members in the snapshot. Passing schema validation does not authorize an import.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "source",
+    "exportedAt",
+    "tree",
+    "members",
+    "relationships",
+    "events"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "source": {
+      "const": "firestore"
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tree": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonBlankString"
+        },
+        "name": {
+          "$ref": "#/$defs/nonBlankString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/nonBlankString"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "personId",
+          "relatedPersonId"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/nonBlankString"
+          },
+          "personId": {
+            "$ref": "#/$defs/nonBlankString"
+          },
+          "relatedPersonId": {
+            "$ref": "#/$defs/nonBlankString"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "memberId",
+          "memberName",
+          "event"
+        ],
+        "properties": {
+          "memberId": {
+            "$ref": "#/$defs/nonBlankString"
+          },
+          "memberName": {
+            "type": "string"
+          },
+          "event": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "nonBlankString": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}
