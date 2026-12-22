@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Anid4u2c/schemas/main/json/access-grant.schema.json",
+  "title": "Resource access grant",
+  "description": "Portable shape for a principal's role and grant state on a resource. The consumer defines role permissions and enforces authorization.",
+  "type": "object",
+  "required": ["role", "status"],
+  "properties": {
+    "role": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["active", "revoked"] }
+  },
+  "additionalProperties": false
+}
