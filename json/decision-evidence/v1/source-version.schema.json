@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Anid4u2c/schemas/main/json/decision-evidence/v1/source-version.schema.json",
+  "title": "public source version",
+  "type": "object",
+  "properties": {
+    "sourceId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "sourceVersionId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "issuingBody": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 250
+    },
+    "officialUrl": {
+      "$ref": "common.schema.json#/$defs/httpsUrl"
+    },
+    "publishedOn": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "retrievedAt": {
+      "$ref": "common.schema.json#/$defs/dateTime"
+    },
+    "excerptPermission": {
+      "enum": [
+        "permitted",
+        "restricted",
+        "unverified"
+      ]
+    },
+    "capture": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "archived-bytes"
+            },
+            "sha256": {
+              "$ref": "common.schema.json#/$defs/sha256"
+            },
+            "byteLength": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "required": [
+            "kind",
+            "sha256",
+            "byteLength",
+            "mediaType"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "link-only"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            }
+          },
+          "required": [
+            "kind",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "sourceId",
+    "sourceVersionId",
+    "title",
+    "issuingBody",
+    "officialUrl",
+    "retrievedAt",
+    "capture",
+    "excerptPermission"
+  ],
+  "additionalProperties": false
+}

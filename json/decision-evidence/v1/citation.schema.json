@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Anid4u2c/schemas/main/json/decision-evidence/v1/citation.schema.json",
+  "title": "citation",
+  "type": "object",
+  "properties": {
+    "citationId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "sourceVersionId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "excerpt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "locator": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "pdf-page"
+            },
+            "page": {
+              "$ref": "common.schema.json#/$defs/page"
+            },
+            "printedPageLabel": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            },
+            "section": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 250
+            }
+          },
+          "required": [
+            "kind",
+            "page"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "section"
+            },
+            "section": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 250
+            },
+            "anchor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 250
+            }
+          },
+          "required": [
+            "kind",
+            "section"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "timestamp"
+            },
+            "offsetSeconds": {
+              "$ref": "common.schema.json#/$defs/count"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 250
+            }
+          },
+          "required": [
+            "kind",
+            "offsetSeconds"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "record"
+            },
+            "recordId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "section": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 250
+            }
+          },
+          "required": [
+            "kind",
+            "recordId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "unavailable"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            }
+          },
+          "required": [
+            "kind",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "citationId",
+    "sourceVersionId",
+    "locator"
+  ],
+  "additionalProperties": false
+}

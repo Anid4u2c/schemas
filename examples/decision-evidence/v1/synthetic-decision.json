@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataKind": "synthetic",
+  "packageId": "example-municipality-motion-07",
+  "publication": {
+    "revisionId": "example-motion-07-r2",
+    "publishedAt": "2026-01-20T17:00:00Z",
+    "status": "corrected",
+    "previousRevision": {
+      "revisionId": "example-motion-07-r1",
+      "reason": "Corrected the recorded aggregate vote total using the adopted minutes."
+    }
+  },
+  "decision": {
+    "decisionId": "example-motion-07",
+    "jurisdiction": {
+      "id": "example-municipality",
+      "level": "municipal",
+      "name": "Example Municipality (synthetic)"
+    },
+    "governingBody": "Example Municipal Council",
+    "title": "Synthetic example: Approve a library-hours pilot",
+    "decisionDate": "2026-01-08",
+    "motionId": "M-07",
+    "disposition": "adopted",
+    "citationIds": ["minutes-motion-07"],
+    "authority": {
+      "status": "documented",
+      "description": "The fictional procedure by-law assigns the pilot decision to council.",
+      "citationIds": ["procedure-authority"]
+    },
+    "votes": [
+      {
+        "kind": "aggregate",
+        "citationIds": ["minutes-motion-07"],
+        "for": 6,
+        "against": 2
+      },
+      {
+        "kind": "coverage-gap",
+        "status": "unrecorded",
+        "reason": "The fictional minutes explicitly say individual votes were not recorded.",
+        "citationIds": ["minutes-motion-07"]
+      }
+    ]
+  },
+  "sourceVersions": [
+    {
+      "sourceId": "example-minutes-2026-01-08",
+      "sourceVersionId": "example-minutes-2026-01-08-v2",
+      "title": "Fictional adopted council minutes",
+      "issuingBody": "Example Municipal Council",
+      "officialUrl": "https://council.example.invalid/minutes/2026-01-08",
+      "retrievedAt": "2026-01-19T10:00:00Z",
+      "capture": {
+        "kind": "link-only",
+        "reason": "Synthetic link. There is no underlying document."
+      },
+      "excerptPermission": "unverified"
+    },
+    {
+      "sourceId": "example-procedure",
+      "sourceVersionId": "example-procedure-v1",
+      "title": "Fictional council procedure by-law",
+      "issuingBody": "Example Municipal Council",
+      "officialUrl": "https://council.example.invalid/bylaws/procedure",
+      "retrievedAt": "2026-01-19T10:00:00Z",
+      "capture": {
+        "kind": "link-only",
+        "reason": "Synthetic link. There is no underlying document."
+      },
+      "excerptPermission": "unverified"
+    },
+    {
+      "sourceId": "example-staff-report",
+      "sourceVersionId": "example-staff-report-v1",
+      "title": "Fictional library-hours staff report",
+      "issuingBody": "Example Library Services",
+      "officialUrl": "https://council.example.invalid/reports/library-hours",
+      "retrievedAt": "2026-01-19T10:00:00Z",
+      "capture": {
+        "kind": "link-only",
+        "reason": "Synthetic link. There is no underlying document."
+      },
+      "excerptPermission": "unverified"
+    }
+  ],
+  "citations": [
+    {
+      "citationId": "minutes-motion-07",
+      "sourceVersionId": "example-minutes-2026-01-08-v2",
+      "locator": { "kind": "record", "recordId": "M-07", "section": "Recorded disposition" }
+    },
+    {
+      "citationId": "procedure-authority",
+      "sourceVersionId": "example-procedure-v1",
+      "locator": { "kind": "section", "section": "Section 4, Pilot approvals" }
+    },
+    {
+      "citationId": "staff-report-branch-coverage",
+      "sourceVersionId": "example-staff-report-v1",
+      "locator": { "kind": "pdf-page", "page": 3, "section": "Staffing and branch coverage" }
+    }
+  ],
+  "claims": [
+    {
+      "claimId": "example-pilot-approved",
+      "category": "recorded-fact",
+      "statement": "Council adopted the motion to approve a library-hours pilot.",
+      "status": "supported",
+      "evidence": [{ "citationId": "minutes-motion-07", "relationship": "supports" }],
+      "counterevidenceSearch": {
+        "status": "searched",
+        "scope": "Reviewed the fictional adopted minutes and staff report for a reversal or referral.",
+        "searchedAt": "2026-01-19T13:00:00Z"
+      }
+    },
+    {
+      "claimId": "example-all-branches",
+      "category": "editorial-assessment",
+      "statement": "The pilot as approved applies to every branch.",
+      "status": "unresolved",
+      "evidence": [
+        { "citationId": "minutes-motion-07", "relationship": "supports" },
+        { "citationId": "staff-report-branch-coverage", "relationship": "contradicts" }
+      ],
+      "counterevidenceSearch": {
+        "status": "searched",
+        "scope": "Compared the fictional council motion with the narrower branch list in the staff report.",
+        "searchedAt": "2026-01-19T13:00:00Z"
+      }
+    }
+  ]
+}

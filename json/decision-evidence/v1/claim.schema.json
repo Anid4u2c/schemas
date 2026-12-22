@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Anid4u2c/schemas/main/json/decision-evidence/v1/claim.schema.json",
+  "title": "claim with evidence links",
+  "type": "object",
+  "properties": {
+    "claimId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "category": {
+      "enum": [
+        "recorded-fact",
+        "attributed-statement",
+        "measured-outcome",
+        "editorial-assessment"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "status": {
+      "enum": [
+        "supported",
+        "disputed",
+        "unresolved",
+        "unknown",
+        "retracted"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "citationId": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "relationship": {
+            "enum": [
+              "supports",
+              "contradicts",
+              "context"
+            ]
+          }
+        },
+        "required": [
+          "citationId",
+          "relationship"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "counterevidenceSearch": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "searched"
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            "searchedAt": {
+              "$ref": "common.schema.json#/$defs/dateTime"
+            }
+          },
+          "required": [
+            "status",
+            "scope",
+            "searchedAt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "not-searched"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            }
+          },
+          "required": [
+            "status",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "claimId",
+    "category",
+    "statement",
+    "status",
+    "evidence",
+    "counterevidenceSearch"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "supported"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "required": [
+                "relationship"
+              ],
+              "properties": {
+                "relationship": {
+                  "const": "supports"
+                }
+              }
+            }
+          },
+          "counterevidenceSearch": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": "searched"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

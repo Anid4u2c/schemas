@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Anid4u2c/schemas/main/json/decision-evidence/v1/evidence-package.schema.json",
+  "title": "public evidence package v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "dataKind": {
+      "enum": [
+        "synthetic",
+        "public-record"
+      ]
+    },
+    "packageId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "publication": {
+      "type": "object",
+      "properties": {
+        "revisionId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "publishedAt": {
+          "$ref": "common.schema.json#/$defs/dateTime"
+        },
+        "status": {
+          "enum": [
+            "published",
+            "corrected",
+            "retracted"
+          ]
+        },
+        "previousRevision": {
+          "type": "object",
+          "properties": {
+            "revisionId": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 700
+            }
+          },
+          "required": [
+            "revisionId",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "revisionId",
+        "publishedAt",
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "corrected",
+                  "retracted"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "previousRevision"
+            ],
+            "properties": {
+              "previousRevision": true
+            }
+          },
+          "else": {
+            "properties": {
+              "previousRevision": false
+            }
+          }
+        }
+      ]
+    },
+    "decision": {
+      "$ref": "decision.schema.json"
+    },
+    "sourceVersions": {
+      "type": "array",
+      "items": {
+        "$ref": "source-version.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "$ref": "citation.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 500,
+      "uniqueItems": true
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "claim.schema.json"
+      },
+      "minItems": 0,
+      "maxItems": 250,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "dataKind",
+    "packageId",
+    "publication",
+    "decision",
+    "sourceVersions",
+    "citations",
+    "claims"
+  ],
+  "additionalProperties": false
+}
