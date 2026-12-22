@@ -16,3 +16,10 @@ relative paths so that the set can be versioned or hosted together.
 individual grant. Keep application roles, resource paths, and permission checks
 in the consuming project. JSON Schema validates stored data. Firestore rules
 or an authorized backend enforce access.
+
+[Protected area policy v1](json/protected-area-policy/v1.schema.json) describes
+requested application access, not active authorization or evidence of deployed
+enforcement. PWA records may optionally reference it as `desiredAccess`.
+JSON Schema rejects identical duplicate entries; consumers must additionally
+validate unique area IDs, a trusted area manifest, and authorization boundaries.
+Run the schema tests with `npm ci` and `npm test`.
