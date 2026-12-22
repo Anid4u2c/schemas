@@ -118,6 +118,10 @@
       "minimum": 0,
       "maximum": 2147483647
     },
+    "desiredAccess": {
+      "description": "Requested access intent only; it does not establish deployed authorization.",
+      "$ref": "protected-area-policy/v1.schema.json"
+    },
     "runtime": {
       "type": "object",
       "description": "Proposed non-sensitive runtime settings. Their presence does not activate sync or establish a live authority.",

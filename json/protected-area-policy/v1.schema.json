@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Anid4u2c/schemas/main/json/protected-area-policy/v1.schema.json",
+  "title": "Desired protected application areas",
+  "description": "An intent record, not authorization or evidence of deployed enforcement.",
+  "type": "object",
+  "required": [
+    "enabled",
+    "areas"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {
+      "type": "boolean"
+    },
+    "areas": {
+      "type": "array",
+      "description": "Area identifiers must also be unique and match the trusted app area manifest; the runtime validator enforces those constraints.",
+      "uniqueItems": true,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "access"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,47}$"
+          },
+          "access": {
+            "enum": [
+              "public",
+              "signed-in",
+              "approved-users",
+              "administrators"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "configuration"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "then": {
+              "properties": {
+                "access": {
+                  "const": "administrators"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
