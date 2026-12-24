@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Anid4u2c/schemas/main/json/workspace-mapping/v1.schema.json",
+  "title": "Local workspace repository mapping",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "workspaceId", "repositories"],
+  "properties": {
+    "$schema": { "const": "https://raw.githubusercontent.com/Anid4u2c/schemas/main/json/workspace-mapping/v1.schema.json" },
+    "schemaVersion": { "const": 1 },
+    "workspaceId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "repositories": {
+      "type": "object",
+      "description": "Keys are exact GitHub repository names. The relative checkout path is repos/<key>.",
+      "propertyNames": {
+        "minLength": 1,
+        "maxLength": 100,
+        "pattern": "^[A-Za-z0-9_.-]+$",
+        "not": { "pattern": "^(?:[.]{1,2}|[.][gG][iI][tT])$" }
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["owner"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "maxLength": 39,
+            "pattern": "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$"
+          }
+        }
+      }
+    }
+  }
+}
